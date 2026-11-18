@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DAUST IDEA LAB — Activities</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Site header. The same on every page. The club name links back home and the
+       nav holds one relative link per page. The link of the page you are on gets
+       class="active" so the visitor knows where they are. -->
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="index.html">DAUST IDEA LAB</a>
+      <nav class="site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a class="active" href="events.html">Activities</a></li>
+          <li><a href="join.html">Join</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container">
+        <h1>Activities</h1>
+        <!-- TODO (step 3): short intro paragraph. -->
+
+        <!-- The filter buttons and the search box. JavaScript listens here. -->
+        <!-- TODO (step 3): filter buttons and search input. -->
+
+        <!-- JavaScript fills these two places. They are empty in the HTML file
+             because the activities live in js/events.js. -->
+        <p id="count"></p>
+        <div id="activities"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site footer. The same on every page. -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>DAUST IDEA LAB — DAUST, Dakar — 2026</p>
+      <!-- TODO: replace this with the club's real contact email. -->
+      <p>Contact: TODO add the club email</p>
+    </div>
+  </footer>
+
+  <!-- defer tells the browser: download this file now, but run it only after the
+       HTML is fully built. So querySelector always finds the elements above. -->
+  <script src="js/events.js" defer></script>
+
+</body>
+</html>
