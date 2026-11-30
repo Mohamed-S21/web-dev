@@ -45,6 +45,7 @@ const events = [
 // I look for the elements once, at the top, and reuse them in the functions.
 const eventList = document.querySelector("#eventList");
 const count = document.querySelector("#count");
+const filters = document.querySelector("#filters");
 
 // Builds one <li> card for one event and returns it.
 // I use textContent (not HTML strings) so the text is always shown as plain text.
@@ -86,6 +87,31 @@ function showEvents(list) {
     count.textContent = `${list.length} activities`;
   }
 }
+
+// One listener for all the filter buttons (event delegation).
+filters.addEventListener("click", (event) => {
+  // The click can land on the space between two buttons. closest() gives the
+  // button that was clicked, or null when the click was not on a button.
+  const button = event.target.closest("button");
+  if (button === null) {
+    return;
+  }
+
+  // The text of the button is the type to show: "All", "Workshop"...
+  const type = button.textContent.trim();
+
+  if (type === "All") {
+    showEvents(events);
+  } else {
+    // filter() keeps only the events with the same type as the button.
+    const chosenEvents = events.filter((item) => item.type === type);
+    showEvents(chosenEvents);
+  }
+
+  // Move the "active" style from the old button to the clicked one.
+  filters.querySelector(".active").classList.remove("active");
+  button.classList.add("active");
+});
 
 // When the page opens, show every event.
 showEvents(events);

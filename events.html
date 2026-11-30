@@ -36,6 +36,15 @@
 
     <h2>Planned activities</h2>
 
+    <!-- Filter buttons. JavaScript listens to clicks on this one container
+         instead of adding a listener to every button. -->
+    <div id="filters">
+      <button class="filter-button active" type="button">All</button>
+      <button class="filter-button" type="button">Workshop</button>
+      <button class="filter-button" type="button">Pitch</button>
+      <button class="filter-button" type="button">Networking</button>
+    </div>
+
     <!-- JavaScript fills these two elements from the events array in js/events.js. -->
     <p id="count"></p>
     <ul id="eventList" class="card-list"></ul>
