@@ -66,16 +66,9 @@ function findError(answers) {
 }
 
 // Returns the first word of the full name: "Awa Diop" gives "Awa".
-// It reads the name letter by letter and stops at the first space.
+// split(" ") cuts the name at each space into an array, [0] is the first part.
 function getFirstName(fullName) {
-  let firstName = "";
-  for (const letter of fullName) {
-    if (letter === " ") {
-      return firstName;
-    }
-    firstName = firstName + letter;
-  }
-  return firstName;
+  return fullName.split(" ")[0];
 }
 
 // Adds one line like "Major: Business" to the summary list.
