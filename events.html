@@ -29,6 +29,16 @@
   <!-- main holds the content that is only on this page. -->
   <main class="container">
     <h1>Events</h1>
+    <p>The club runs an activity every 2 to 3 weeks, usually on Wednesday afternoons.
+      Each session lasts 90 to 120 minutes, includes a hands-on exercise and ends with
+      a tangible output. The rhythm is adapted around exams and breaks, so dates are
+      announced later.</p>
+
+    <h2>Planned activities</h2>
+
+    <!-- JavaScript fills these two elements from the events array in js/events.js. -->
+    <p id="count"></p>
+    <ul id="eventList" class="card-list"></ul>
   </main>
 
   <!-- Footer: the same on every page. -->
@@ -37,6 +47,10 @@
       <p>DAUST IDEA LAB · Dakar American University of Science and Technology (DAUST) · 2026</p>
     </div>
   </footer>
+
+  <!-- defer: the browser runs the script only after the HTML is built,
+       so querySelector can find #eventList and #count. -->
+  <script src="js/events.js" defer></script>
 
 </body>
 </html>
