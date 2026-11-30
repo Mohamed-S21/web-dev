@@ -83,6 +83,12 @@ textarea:focus {
   padding-bottom: 0.5rem;
 }
 
+/* White links in the header. This also keeps the logo's alt text readable
+   on the blue background if the image does not load. */
+.site-header a {
+  color: var(--color-white);
+}
+
 .logo {
   height: 60px;
   vertical-align: middle;
@@ -207,8 +213,9 @@ textarea:focus {
 }
 
 /* Cards side by side without any layout system: each card is inline-block.
-   width: 100% gives one card per line on a phone. max-width: 25rem lets two
-   cards fit next to each other in the 900px container on a laptop. */
+   width 98% + margin-right 2% = 100%, so on a phone there is one card per line.
+   max-width: 25rem lets two cards fit next to each other in the 900px
+   container on a laptop, and the 2% margin makes the gap between them. */
 .card-list {
   list-style: none;
   margin: 0;
@@ -218,9 +225,9 @@ textarea:focus {
 .card-list li {
   display: inline-block;
   vertical-align: top;
-  width: 100%;
+  width: 98%;
   max-width: 25rem;
-  margin: 0 1rem 1rem 0;
+  margin: 0 2% 1rem 0;
 }
 
 /* Small yellow label with blue text, for the type of an event. */
