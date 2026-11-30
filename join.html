@@ -2,22 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <!-- Makes the page use the real width of the phone screen. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DAUST IDEA LAB — Join the club</title>
+  <title>Join the club | DAUST IDEA LAB</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- Site header. The same on every page. The club name links back home and the
-       nav holds one relative link per page. The link of the page you are on gets
-       class="active" so the visitor knows where they are. -->
+  <!-- Header: the same on every page. The logo has a blue background,
+       so the header uses the same blue and the logo blends in.
+       height="60" keeps the logo small even if the CSS does not load. -->
   <header class="site-header">
     <div class="container">
-      <a class="site-title" href="index.html">DAUST IDEA LAB</a>
+      <a href="index.html"><img class="logo" src="images/logo.png" alt="DAUST IDEA LAB logo" height="60"></a>
       <nav class="site-nav">
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="events.html">Activities</a></li>
+          <li><a href="events.html">Events</a></li>
           <li><a class="active" href="join.html">Join</a></li>
           <li><a href="about.html">About</a></li>
         </ul>
@@ -25,29 +26,17 @@
     </div>
   </header>
 
-  <main>
-    <section>
-      <div class="container">
-        <h1>Join the club</h1>
-        <!-- TODO (step 3): intro paragraph plus the note that nothing is sent. -->
-
-        <!-- TODO (step 3): the membership form. -->
-      </div>
-    </section>
+  <!-- main holds the content that is only on this page. -->
+  <main class="container">
+    <h1>Join DAUST IDEA LAB</h1>
   </main>
 
-  <!-- Site footer. The same on every page. -->
+  <!-- Footer: the same on every page. -->
   <footer class="site-footer">
     <div class="container">
-      <p>DAUST IDEA LAB — DAUST, Dakar — 2026</p>
-      <!-- TODO: replace this with the club's real contact email. -->
-      <p>Contact: TODO add the club email</p>
+      <p>DAUST IDEA LAB · Dakar American University of Science and Technology (DAUST) · 2026</p>
     </div>
   </footer>
-
-  <!-- defer tells the browser: download this file now, but run it only after the
-       HTML is fully built. So querySelector always finds the form above. -->
-  <script src="js/join.js" defer></script>
 
 </body>
 </html>
