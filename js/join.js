@@ -50,6 +50,9 @@ function findError(answers) {
   if (answers.major === "") {
     return "Please choose your major.";
   }
+  if (answers.year === "") {
+    return "Please choose your year.";
+  }
   if (answers.interest === "") {
     return "Please choose an area of interest.";
   }
