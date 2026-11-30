@@ -1,0 +1,305 @@
+/* style.css: one stylesheet shared by all four pages. */
+
+/* ---------- 1. Colours from the logo ----------
+   I keep them in custom properties so I can change a colour in one place.
+   Yellow is only an accent: never body text, never yellow text on white. */
+:root {
+  --color-primary: #021782;  /* logo blue */
+  --color-accent: #FDC021;   /* logo yellow */
+  --color-bg: #F5F6FA;       /* light page background */
+  --color-text: #1A1A2E;     /* body text */
+  --color-white: #FFFFFF;
+}
+
+/* ---------- 2. Base ---------- */
+
+/* border-box: the padding and border are counted inside the width,
+   so a box with width: 100% never gets wider than its parent. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-primary);
+  line-height: 1.25;
+}
+
+/* Images never get wider than the screen on a phone. */
+img {
+  max-width: 100%;
+}
+
+/* Centres the content. max-width stops the lines from getting too long on a
+   big screen, and on a phone the box simply takes the full width. */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+main {
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+}
+
+/* Links inside the page content. */
+main a {
+  color: var(--color-primary);
+}
+
+main a:hover,
+main a:focus {
+  background-color: var(--color-accent);
+}
+
+/* A visible focus ring, so keyboard users always see where they are. */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- 3. Header and navigation ---------- */
+
+.site-header {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.logo {
+  height: 60px;
+  vertical-align: middle;
+}
+
+/* inline-block puts the nav on the same line as the logo.
+   On a small phone it moves under the logo on its own. */
+.site-nav {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 1rem;
+}
+
+.site-nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav li {
+  display: inline-block;
+  margin-right: 0.25rem;
+}
+
+/* The bottom border is the same blue as the header, so it is invisible
+   until :hover or .active turns it yellow. */
+.site-nav a {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  color: var(--color-white);
+  text-decoration: none;
+  border-bottom: 3px solid var(--color-primary);
+}
+
+.site-nav a.active,
+.site-nav a:hover,
+.site-nav a:focus {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+/* On the blue header a blue focus ring would not show, so it is yellow here. */
+.site-header a:focus {
+  outline-color: var(--color-accent);
+}
+
+/* ---------- 4. Footer ---------- */
+
+.site-footer {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ---------- 5. Buttons ---------- */
+
+/* Main buttons: blue with white text, yellow with blue text on hover/focus.
+   .button also works on a link, so "Join the club" looks like a button. */
+.button {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  font: inherit;
+  font-weight: bold;
+  color: var(--color-white);
+  background-color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: 4px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover,
+.button:focus {
+  color: var(--color-primary);
+  background-color: var(--color-accent);
+}
+
+/* Filter buttons on the events page: white by default, blue when active. */
+.filter-button {
+  padding: 0.4rem 1rem;
+  margin: 0 0.5rem 0.5rem 0;
+  font: inherit;
+  color: var(--color-primary);
+  background-color: var(--color-white);
+  border: 2px solid var(--color-primary);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.filter-button.active {
+  color: var(--color-white);
+  background-color: var(--color-primary);
+}
+
+/* This rule comes after .active so the hover colour also shows on the active button. */
+.filter-button:hover,
+.filter-button:focus {
+  color: var(--color-primary);
+  background-color: var(--color-accent);
+}
+
+/* ---------- 6. Cards and boxes ---------- */
+
+.tagline {
+  font-size: 1.25rem;
+}
+
+.card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-primary);
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+/* Cards side by side without any layout system: each card is inline-block.
+   width: 100% gives one card per line on a phone. max-width: 25rem lets two
+   cards fit next to each other in the 900px container on a laptop. */
+.card-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.card-list li {
+  display: inline-block;
+  vertical-align: top;
+  width: 100%;
+  max-width: 25rem;
+  margin: 0 1rem 1rem 0;
+}
+
+/* Small yellow label with blue text, for the type of an event. */
+.tag {
+  display: inline-block;
+  margin: 0;
+  padding: 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: bold;
+  color: var(--color-primary);
+  background-color: var(--color-accent);
+  border-radius: 4px;
+}
+
+.details,
+.note {
+  font-size: 0.9rem;
+}
+
+.open {
+  font-weight: bold;
+}
+
+/* A white box with a yellow line on the left, to make one block stand out. */
+.highlight {
+  margin: 2rem 0;
+  padding: 1rem 1.25rem;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-primary);
+  border-left: 6px solid var(--color-accent);
+  border-radius: 6px;
+}
+
+.highlight h2 {
+  margin-top: 0;
+}
+
+/* ---------- 7. Join form ---------- */
+
+.form-row label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+
+/* Text fields, selects and the textarea take the full width of the form. */
+.field {
+  display: block;
+  width: 100%;
+  padding: 0.5rem;
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-primary);
+  border-radius: 4px;
+}
+
+fieldset {
+  margin: 0 0 1rem 0;
+  padding: 0.5rem 1rem 1rem 1rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 4px;
+}
+
+legend {
+  font-weight: bold;
+}
+
+/* Space between each radio button and the next one. */
+fieldset label {
+  margin-right: 1rem;
+}
+
+#error {
+  font-weight: bold;
+  color: var(--color-primary);
+}
+
+/* JavaScript adds this to hide the form or the success box. */
+.hidden {
+  display: none;
+}
