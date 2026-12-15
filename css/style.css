@@ -335,9 +335,11 @@ textarea:focus {
   font-weight: bold;
 }
 
-/* A white box with a yellow line on the left, to make one block stand out. */
-.highlight {
-  margin: 2rem 0;
+/* A white box with a yellow line on the left, to make one block stand out.
+   .info-box has the same look, but no top margin, so it lines up with the
+   top of the form next to it. */
+.highlight,
+.info-box {
   padding: 1rem 1.25rem;
   background-color: var(--color-white);
   border: 1px solid var(--color-primary);
@@ -345,7 +347,16 @@ textarea:focus {
   border-radius: 6px;
 }
 
-.highlight h2 {
+.highlight {
+  margin: 2rem 0;
+}
+
+.info-box {
+  margin-bottom: 1rem;
+}
+
+.highlight h2,
+.info-box h2 {
   margin-top: 0;
 }
 

@@ -33,86 +33,103 @@
       would like to work on.</p>
     <p>Membership contribution: to be confirmed with Student Affairs.</p>
 
-    <!-- Each label has for="..." with the same value as the id of its field.
-         Clicking the label selects the field, and screen readers read the label.
-         novalidate turns off the browser's own pop-up messages, so my JavaScript
-         does the checks and shows one clear message. -->
-    <form id="joinForm" class="card" novalidate>
+    <!-- Two columns: the form on the left (60%), the registration box on
+         the right (35%). Same inline-block technique as the home page. -->
+    <div class="column column-60">
 
-      <p class="form-row">
-        <label for="name">Full name</label>
-        <input class="field" type="text" id="name" name="name">
-      </p>
+      <!-- Each label has for="..." with the same value as the id of its field.
+           Clicking the label selects the field, and screen readers read the label.
+           novalidate turns off the browser's own pop-up messages, so my JavaScript
+           does the checks and shows one clear message. -->
+      <form id="joinForm" class="card" novalidate>
 
-      <p class="form-row">
-        <label for="email">DAUST email</label>
-        <input class="field" type="email" id="email" name="email">
-      </p>
+        <p class="form-row">
+          <label for="name">Full name</label>
+          <input class="field" type="text" id="name" name="name">
+        </p>
 
-      <p class="form-row">
-        <label for="major">Major</label>
-        <select class="field" id="major" name="major">
-          <!-- Empty value: JavaScript knows no major was chosen yet. -->
-          <option value="">Choose your major</option>
-          <option value="Computer Science">Computer Science</option>
-          <option value="Business">Business</option>
-          <option value="Engineering">Engineering</option>
-          <option value="Other">Other</option>
-        </select>
-      </p>
+        <p class="form-row">
+          <label for="email">DAUST email</label>
+          <input class="field" type="email" id="email" name="email">
+        </p>
 
-      <p class="form-row">
-        <label for="year">Year</label>
-        <select class="field" id="year" name="year">
-          <!-- Empty value, like Major: JavaScript knows no year was chosen yet. -->
-          <option value="">Choose your year</option>
-          <option value="1">Year 1</option>
-          <option value="2">Year 2</option>
-          <option value="3">Year 3</option>
-          <option value="4">Year 4</option>
-        </select>
-      </p>
+        <p class="form-row">
+          <label for="major">Major</label>
+          <select class="field" id="major" name="major">
+            <!-- Empty value: JavaScript knows no major was chosen yet. -->
+            <option value="">Choose your major</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Business">Business</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Other">Other</option>
+          </select>
+        </p>
 
-      <!-- fieldset + legend group the radio buttons under one question.
-           They share name="interest", so only one can be chosen. -->
-      <fieldset>
-        <legend>Area of interest</legend>
-        <input type="radio" id="interest-entrepreneurship" name="interest" value="Entrepreneurship">
-        <label for="interest-entrepreneurship">Entrepreneurship</label>
-        <input type="radio" id="interest-tech" name="interest" value="Tech">
-        <label for="interest-tech">Tech</label>
-        <input type="radio" id="interest-design" name="interest" value="Design">
-        <label for="interest-design">Design</label>
-        <input type="radio" id="interest-communication" name="interest" value="Communication">
-        <label for="interest-communication">Communication</label>
-      </fieldset>
+        <p class="form-row">
+          <label for="year">Year</label>
+          <select class="field" id="year" name="year">
+            <!-- Empty value, like Major: JavaScript knows no year was chosen yet. -->
+            <option value="">Choose your year</option>
+            <option value="1">Year 1</option>
+            <option value="2">Year 2</option>
+            <option value="3">Year 3</option>
+            <option value="4">Year 4</option>
+          </select>
+        </p>
 
-      <p class="form-row">
-        <label for="motivation">Why do you want to join? (at least 20 characters)</label>
-        <textarea class="field" id="motivation" name="motivation" rows="5"></textarea>
-      </p>
+        <!-- fieldset + legend group the radio buttons under one question.
+             They share name="interest", so only one can be chosen. -->
+        <fieldset>
+          <legend>Area of interest</legend>
+          <input type="radio" id="interest-entrepreneurship" name="interest" value="Entrepreneurship">
+          <label for="interest-entrepreneurship">Entrepreneurship</label>
+          <input type="radio" id="interest-tech" name="interest" value="Tech">
+          <label for="interest-tech">Tech</label>
+          <input type="radio" id="interest-design" name="interest" value="Design">
+          <label for="interest-design">Design</label>
+          <input type="radio" id="interest-communication" name="interest" value="Communication">
+          <label for="interest-communication">Communication</label>
+        </fieldset>
 
-      <p>
-        <input type="checkbox" id="agree" name="agree">
-        <label for="agree">I agree to take part respectfully</label>
-      </p>
+        <p class="form-row">
+          <label for="motivation">Why do you want to join? (at least 20 characters)</label>
+          <textarea class="field" id="motivation" name="motivation" rows="5"></textarea>
+        </p>
 
-      <!-- JavaScript writes the error message here. aria-live makes
-           screen readers read the message when it changes. -->
-      <p id="error" aria-live="polite"></p>
+        <p>
+          <input type="checkbox" id="agree" name="agree">
+          <label for="agree">I agree to take part respectfully</label>
+        </p>
 
-      <button class="button" type="submit">Join the club</button>
-    </form>
+        <!-- JavaScript writes the error message here. aria-live makes
+             screen readers read the message when it changes. -->
+        <p id="error" aria-live="polite"></p>
 
-    <p class="note">This is a student project: answers are not sent anywhere yet.</p>
+        <button class="button" type="submit">Join the club</button>
+      </form>
 
-    <!-- Hidden at first. JavaScript fills it and shows it after a valid answer. -->
-    <section id="success" class="highlight hidden">
-      <h2 id="thanks">Thank you!</h2>
-      <p>Here is what you entered:</p>
-      <ul id="summary"></ul>
-      <button class="button" type="button" id="againButton">Submit another response</button>
-    </section>
+      <p class="note">This is a student project: answers are not sent anywhere yet.</p>
+
+      <!-- Hidden at first. JavaScript fills it and shows it after a valid answer. -->
+      <section id="success" class="highlight hidden">
+        <h2 id="thanks">Thank you!</h2>
+        <p>Here is what you entered:</p>
+        <ul id="summary"></ul>
+        <!-- JavaScript adds the "Last step" message and the MyDAUST link here. -->
+        <div id="nextStep"></div>
+        <button class="button" type="button" id="againButton">Submit another response</button>
+      </section>
+
+    </div>
+
+    <!-- aside: extra information next to the main content. -->
+    <aside class="column column-35 info-box">
+      <h2>Official registration</h2>
+      <p><strong>Step 1:</strong> tell us about you with this form.</p>
+      <p><strong>Step 2:</strong> register officially on MyDAUST, the DAUST student platform.</p>
+      <!-- target="_blank" opens MyDAUST in a new tab, so the form stays open. -->
+      <p><a class="button" href="https://mydaust.daust.org/student/affairs/clubs" target="_blank">Register on MyDAUST</a></p>
+    </aside>
   </main>
 
   <!-- Footer: the same on every page. -->
