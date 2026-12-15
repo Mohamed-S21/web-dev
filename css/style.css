@@ -278,6 +278,21 @@ textarea:focus {
   border-radius: 6px;
 }
 
+/* The campus photo next to the mission. The top margin lines it up with
+   the "Our mission" heading in the other column. */
+.photo {
+  display: block;
+  border-radius: 6px;
+  margin-top: 1.25rem;
+}
+
+/* The president's photo in the role card, above the name. */
+.president-photo {
+  display: block;
+  width: 160px;
+  border-radius: 6px;
+}
+
 /* ---------- 7. Cards and boxes ---------- */
 
 .tagline {

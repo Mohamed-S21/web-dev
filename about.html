@@ -30,12 +30,19 @@
   <main class="container">
     <h1>About DAUST IDEA LAB</h1>
 
+    <!-- Two columns: the mission on the left, a campus photo on the right.
+         Same inline-block technique as the home page intro. -->
     <section>
-      <h2>Our mission</h2>
-      <p>DAUST IDEA LAB helps DAUST students turn ideas into projects. The club is
-        cross-disciplinary and student-led: it is not only for engineers or startup founders.</p>
-      <p>The club was formerly called the DAUST Entrepreneurship Club and is being
-        relaunched in 2026–2027.</p>
+      <div class="column column-55">
+        <h2>Our mission</h2>
+        <p>DAUST IDEA LAB helps DAUST students turn ideas into projects. The club is
+          cross-disciplinary and student-led: it is not only for engineers or startup founders.</p>
+        <p>The club was formerly called the DAUST Entrepreneurship Club and is being
+          relaunched in 2026–2027.</p>
+      </div>
+      <div class="column column-40">
+        <img class="photo" src="images/campus.jpg" alt="Entrance of the DAUST campus in Dakar" width="1200" height="900">
+      </div>
     </section>
 
     <section>
@@ -56,6 +63,7 @@
       <ul class="card-list">
         <li class="card">
           <h3>President</h3>
+          <img class="president-photo" src="images/president.jpg" alt="Mohamed Saly SARR, President of DAUST IDEA LAB" width="160" height="200">
           <p>Mohamed Saly SARR (founder)</p>
         </li>
         <li class="card">
@@ -81,6 +89,13 @@
       <h2>Contact</h2>
       <!-- The address is a placeholder until the club confirms it. -->
       <p>Email: <a href="mailto:ideallab@daust.org">ideallab@daust.org</a> (to be confirmed)</p>
+    </section>
+
+    <section>
+      <h2>Register officially</h2>
+      <p>Official club registration happens on MyDAUST, the DAUST student platform.</p>
+      <!-- target="_blank" opens MyDAUST in a new tab, so our site stays open. -->
+      <p><a class="button button-secondary" href="https://mydaust.daust.org/student/affairs/clubs" target="_blank">Register on MyDAUST</a></p>
     </section>
 
   </main>
