@@ -81,14 +81,23 @@
              They share name="interest", so only one can be chosen. -->
         <fieldset>
           <legend>Area of interest</legend>
-          <input type="radio" id="interest-entrepreneurship" name="interest" value="Entrepreneurship">
-          <label for="interest-entrepreneurship">Entrepreneurship</label>
-          <input type="radio" id="interest-tech" name="interest" value="Tech">
-          <label for="interest-tech">Tech</label>
-          <input type="radio" id="interest-design" name="interest" value="Design">
-          <label for="interest-design">Design</label>
-          <input type="radio" id="interest-communication" name="interest" value="Communication">
-          <label for="interest-communication">Communication</label>
+          <!-- Each span keeps a radio button and its label together on one line. -->
+          <span class="choice">
+            <input type="radio" id="interest-entrepreneurship" name="interest" value="Entrepreneurship">
+            <label for="interest-entrepreneurship">Entrepreneurship</label>
+          </span>
+          <span class="choice">
+            <input type="radio" id="interest-tech" name="interest" value="Tech">
+            <label for="interest-tech">Tech</label>
+          </span>
+          <span class="choice">
+            <input type="radio" id="interest-design" name="interest" value="Design">
+            <label for="interest-design">Design</label>
+          </span>
+          <span class="choice">
+            <input type="radio" id="interest-communication" name="interest" value="Communication">
+            <label for="interest-communication">Communication</label>
+          </span>
         </fieldset>
 
         <p class="form-row">

@@ -260,8 +260,11 @@ textarea:focus {
   margin-right: 4%;
 }
 
+/* A smaller min-width for this narrow box, so on a tablet (768px) it still
+   fits next to the form instead of moving under it. */
 .column-35 {
   width: 35%;
+  min-width: 240px;
 }
 
 .intro {
@@ -406,8 +409,10 @@ legend {
   font-weight: bold;
 }
 
-/* Space between each radio button and the next one. */
-fieldset label {
+/* inline-block: a radio button and its label move to the next line together,
+   never one without the other. The margin is the space before the next one. */
+.choice {
+  display: inline-block;
   margin-right: 1rem;
 }
 
