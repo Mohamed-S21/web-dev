@@ -29,10 +29,24 @@
   <!-- main holds the content that is only on this page. -->
   <main class="container">
 
-    <!-- The club name and what it is, in one line. -->
-    <section>
-      <h1>DAUST IDEA LAB</h1>
-      <p class="tagline">A student-led space at DAUST to express ideas, learn by doing and turn ideas into projects.</p>
+    <!-- Intro in two columns: text on the left, the square logo on the right.
+         Both columns are inline-block boxes (see .column in style.css),
+         so on a phone the logo simply moves under the text. -->
+    <section class="intro">
+      <div class="column column-55">
+        <h1>DAUST IDEA LAB</h1>
+        <p class="tagline">A student-led space at DAUST to express ideas, learn by doing and turn ideas into projects.</p>
+        <p>The club is being relaunched in 2026–2027. Every major is welcome.</p>
+        <p>
+          <a class="button" href="join.html">Join the club</a>
+          <!-- Official registration happens on the DAUST student platform.
+               target="_blank" opens it in a new tab, so our site stays open. -->
+          <a class="button button-secondary" href="https://mydaust.daust.org/student/affairs/clubs" target="_blank">Register on MyDAUST</a>
+        </p>
+      </div>
+      <div class="column column-40">
+        <img src="images/logo-square.png" alt="DAUST IDEA LAB logo" width="640" height="640">
+      </div>
     </section>
 
     <section>
@@ -61,12 +75,6 @@
       <p>The relaunch starts next semester with a first meetup to meet each other,
         share ideas and form teams.</p>
       <p><strong>Date to be announced.</strong></p>
-    </section>
-
-    <section>
-      <h2>Take part</h2>
-      <p>The club is being relaunched in 2026–2027. Every major is welcome.</p>
-      <p><a class="button" href="join.html">Join the club</a></p>
     </section>
 
   </main>

@@ -194,6 +194,19 @@ textarea:focus {
   background-color: var(--color-accent);
 }
 
+/* Space between two buttons on the same line, and below them if they wrap. */
+.button {
+  margin: 0 0.5rem 0.5rem 0;
+}
+
+/* Secondary button: white with blue text and border.
+   It comes after .button so its colours win, and .button:hover still turns
+   it yellow with blue text, because :hover makes that rule more specific. */
+.button-secondary {
+  color: var(--color-primary);
+  background-color: var(--color-white);
+}
+
 /* Filter buttons on the events page: white by default, blue when active. */
 .filter-button {
   padding: 0.4rem 1rem;
@@ -218,7 +231,54 @@ textarea:focus {
   background-color: var(--color-accent);
 }
 
-/* ---------- 6. Cards and boxes ---------- */
+/* ---------- 6. Columns (side by side without Flexbox or Grid) ----------
+   Each column is an inline-block box, so columns sit on the same line,
+   like words in a sentence. The % widths add up to less than 100%
+   (55 + 4 + 40 = 99 and 60 + 4 + 35 = 99), so they fit on one line.
+   min-width: 280px: on a phone, 55% of the screen would be too narrow, so the
+   box stays 280px wide. Then both columns no longer fit on one line and the
+   second one moves down, like a word that does not fit at the end of a line.
+   That is how the columns stack on a phone without any @media query. */
+.column {
+  display: inline-block;
+  vertical-align: top;
+  min-width: 280px;
+}
+
+/* The left column also gets the 4% gap as its right margin. */
+.column-55 {
+  width: 55%;
+  margin-right: 4%;
+}
+
+.column-40 {
+  width: 40%;
+}
+
+.column-60 {
+  width: 60%;
+  margin-right: 4%;
+}
+
+.column-35 {
+  width: 35%;
+}
+
+.intro {
+  padding-top: 1rem;
+}
+
+.intro h1 {
+  font-size: 2.5rem;
+}
+
+/* display: block removes the small gap under an inline image. */
+.intro img {
+  display: block;
+  border-radius: 6px;
+}
+
+/* ---------- 7. Cards and boxes ---------- */
 
 .tagline {
   font-size: 1.25rem;
@@ -288,7 +348,7 @@ textarea:focus {
   margin-top: 0;
 }
 
-/* ---------- 7. Join form ---------- */
+/* ---------- 8. Join form ---------- */
 
 .form-row label {
   display: block;
