@@ -9,7 +9,7 @@ It is a frontend-only project made with plain HTML, CSS and JavaScript.
 
 ## Pages
 
-- `index.html`: home page with what the club is, how a session works, and a past meetup.
+- `index.html`: home page with what the club is, how a session works, and the first meetup coming next semester.
 - `events.html`: list of planned activities, built with JavaScript, with filter buttons.
 - `join.html`: membership form with validation and a thank-you message.
 - `about.html`: mission, values, club roles and contact.

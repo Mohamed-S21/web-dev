@@ -2,42 +2,43 @@
 
 // The activities are data in an array of objects, not written in the HTML.
 // To add an activity, I only add one object here.
-// There are no dates yet, so each item will say "Date to be announced".
+// None of them has happened yet: they are planned for the relaunch,
+// so each item will say "Date to be announced".
 const events = [
   {
     title: "Relaunch meetup & icebreaker",
     type: "Networking",
-    description: "The first meetup of the relaunch, with an icebreaker in small colour-coded groups.",
+    description: "Our first meetup: we will meet each other, share ideas and form teams.",
     place: "DAUST campus"
   },
   {
     title: "Idea pitch session",
     type: "Pitch",
-    description: "Present an idea in one minute, in English or French.",
+    description: "You will present your idea to other students and get feedback.",
     place: "DAUST campus"
   },
   {
     title: "Problem-solving workshop",
     type: "Workshop",
-    description: "Work in a team on a problem and leave with a first solution.",
+    description: "Teams will work on a problem and leave with a first solution.",
     place: "DAUST campus"
   },
   {
     title: "From idea to prototype workshop",
     type: "Workshop",
-    description: "Take one idea and turn it into a simple first prototype.",
+    description: "You will take one idea and turn it into a simple first prototype.",
     place: "DAUST campus"
   },
   {
     title: "Networking afternoon",
     type: "Networking",
-    description: "Meet students from other majors and find people to build projects with.",
+    description: "You will meet students from other majors and find people to build projects with.",
     place: "DAUST campus"
   },
   {
     title: "Project demo day",
     type: "Pitch",
-    description: "Teams show the projects they built with the club.",
+    description: "Teams will show the projects they build with the club.",
     place: "DAUST campus"
   }
 ];
