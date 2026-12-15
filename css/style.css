@@ -295,10 +295,11 @@ textarea:focus {
   margin-top: 0;
 }
 
-/* Cards side by side without any layout system: each card is inline-block.
-   width 98% + margin-right 2% = 100%, so on a phone there is one card per line.
-   max-width: 25rem lets two cards fit next to each other in the 900px
-   container on a laptop, and the 2% margin makes the gap between them. */
+/* Three cards per row, with the same trick as the columns:
+   each card is inline-block, and 3 x (31% + 2% margin) = 99%, so three fit
+   on one line. min-width: 260px: when the screen is too small for three cards
+   of 260px, the last ones move to the next line (2 per row on a tablet,
+   1 per row on a phone). */
 .card-list {
   list-style: none;
   margin: 0;
@@ -308,8 +309,8 @@ textarea:focus {
 .card-list li {
   display: inline-block;
   vertical-align: top;
-  width: 98%;
-  max-width: 25rem;
+  width: 31%;
+  min-width: 260px;
   margin: 0 2% 1rem 0;
 }
 
