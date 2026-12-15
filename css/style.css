@@ -231,14 +231,14 @@ textarea:focus {
   background-color: var(--color-accent);
 }
 
-/* ---------- 6. Columns (side by side without Flexbox or Grid) ----------
+/* ---------- 6. Columns (side by side with inline-block only) ----------
    Each column is an inline-block box, so columns sit on the same line,
    like words in a sentence. The % widths add up to less than 100%
    (55 + 4 + 40 = 99 and 60 + 4 + 35 = 99), so they fit on one line.
    min-width: 280px: on a phone, 55% of the screen would be too narrow, so the
    box stays 280px wide. Then both columns no longer fit on one line and the
    second one moves down, like a word that does not fit at the end of a line.
-   That is how the columns stack on a phone without any @media query. */
+   That is how the columns stack on a phone, with no media query at all. */
 .column {
   display: inline-block;
   vertical-align: top;
