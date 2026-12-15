@@ -8,6 +8,10 @@ const successBox = document.querySelector("#success");
 const thanksTitle = document.querySelector("#thanks");
 const summaryList = document.querySelector("#summary");
 const againButton = document.querySelector("#againButton");
+const nextStep = document.querySelector("#nextStep");
+
+// The official club registration page on MyDAUST, the DAUST student platform.
+const myDaustUrl = "https://mydaust.daust.org/student/affairs/clubs";
 
 // The four radio buttons in an array, so find() can give me the ticked one.
 const interestButtons = [
@@ -91,6 +95,21 @@ function showSuccess(answers) {
   addSummaryLine("Year", answers.year);
   addSummaryLine("Area of interest", answers.interest);
   addSummaryLine("Motivation", answers.motivation);
+
+  // Last step: our form is not the official registration, MyDAUST is.
+  // Empty the box first, so a second answer does not add a second link.
+  nextStep.textContent = "";
+
+  const lastStep = document.createElement("p");
+  lastStep.textContent = "Last step: register officially on MyDAUST.";
+
+  const link = document.createElement("a");
+  link.href = myDaustUrl;
+  link.textContent = "Register on MyDAUST";
+  link.target = "_blank"; // opens MyDAUST in a new tab
+  link.classList.add("button", "button-secondary");
+
+  nextStep.append(lastStep, link);
 
   form.classList.add("hidden");
   successBox.classList.remove("hidden");
