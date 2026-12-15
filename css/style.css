@@ -35,18 +35,20 @@ h3 {
   line-height: 1.25;
 }
 
-/* Images never get wider than the screen on a phone. */
+/* Images never get wider than their box. height: auto keeps their shape
+   when the width gets smaller. */
 img {
   max-width: 100%;
+  height: auto;
 }
 
 /* Centres the content. max-width stops the lines from getting too long on a
    big screen, and on a phone the box simply takes the full width. */
 .container {
-  max-width: 900px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding-left: 1rem;
-  padding-right: 1rem;
+  padding-left: 24px;
+  padding-right: 24px;
 }
 
 main {
@@ -83,23 +85,41 @@ textarea:focus {
   padding-bottom: 0.5rem;
 }
 
+/* The header box is the reference point for the nav:
+   position: relative here, position: absolute on the nav. */
+.site-header .container {
+  position: relative;
+}
+
 /* White links in the header. This also keeps the logo's alt text readable
    on the blue background if the image does not load. */
 .site-header a {
   color: var(--color-white);
 }
 
-.logo {
-  height: 60px;
-  vertical-align: middle;
+/* The logo is 120px wide (so 60px high). max-width: 26% makes it a bit
+   smaller on a phone, so it leaves room for the nav on the right. */
+.logo-link {
+  display: block;
+  width: 120px;
+  max-width: 26%;
 }
 
-/* inline-block puts the nav on the same line as the logo.
-   On a small phone it moves under the logo on its own. */
+.logo-link img {
+  display: block;
+  width: 100%;
+}
+
+/* The nav is taken out of the normal flow and placed on the right.
+   right: 24px lines it up with the content (the container has 24px padding).
+   top: 50% puts its top edge in the middle of the header, then
+   margin-top: -20px moves it up by half its own height (40px),
+   so it is centred next to the logo. */
 .site-nav {
-  display: inline-block;
-  vertical-align: middle;
-  margin-left: 1rem;
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  margin-top: -20px;
 }
 
 .site-nav ul {
@@ -110,16 +130,19 @@ textarea:focus {
 
 .site-nav li {
   display: inline-block;
-  margin-right: 0.25rem;
+  vertical-align: top;
 }
 
-/* The bottom border is the same blue as the header, so it is invisible
-   until :hover or .active turns it yellow. */
+/* Each link is exactly 40px high: 34px line + 3px border top + 3px bottom.
+   The borders are the same blue as the header, so they are invisible
+   until :hover or .active turns the bottom one yellow. */
 .site-nav a {
   display: inline-block;
-  padding: 0.25rem 0.5rem;
+  line-height: 34px;
+  padding: 0 0.4rem;
   color: var(--color-white);
   text-decoration: none;
+  border-top: 3px solid var(--color-primary);
   border-bottom: 3px solid var(--color-primary);
 }
 
