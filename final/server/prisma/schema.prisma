@@ -1,0 +1,433 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  MEMBER
+  ADMIN
+}
+
+enum Language {
+  EN
+  FR
+}
+
+enum EventType {
+  WORKSHOP
+  PITCH
+  NETWORKING
+  HACKATHON
+  TALK
+  MEETUP
+  COMPETITION
+  OTHER
+}
+
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  CANCELLED
+}
+
+enum RegistrationStatus {
+  REGISTERED
+  WAITLISTED
+  CANCELLED
+}
+
+enum ApplicationStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
+
+enum QuizStatus {
+  DRAFT
+  LIVE
+  FINISHED
+}
+
+enum EmailKind {
+  PASSWORD_RESET
+  GROUP
+}
+
+enum EmailStatus {
+  SENT
+  FAILED
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  firstName    String
+  lastName     String
+  role         Role     @default(MEMBER)
+  isActive     Boolean  @default(true)
+  language     Language @default(EN)
+  program      String   @default("")
+  semester     String   @default("")
+  interest     String   @default("")
+  showOnSite   Boolean  @default(false)
+  emailOptOut  Boolean  @default(false)
+  isDemo       Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sessions             Session[]
+  registrations        Registration[]
+  applications         Application[]  @relation("ApplicationOwner")
+  reviewedApplications Application[]  @relation("ApplicationReviewer")
+  heldPositions        Position[]
+  resetTokens          PasswordResetToken[]
+  announcements        Announcement[]
+  sentEmails           EmailLog[]
+  checklistChecks      ChecklistCheck[]
+  teamMemberships      TeamMember[]
+  documents            Document[]
+  formResponses        FormResponse[]
+  quizAnswers          QuizAnswer[]
+  ideas                Idea[]
+  ideaVotes            IdeaVote[]
+}
+
+model Session {
+  sid       String   @id
+  data      Json
+  expiresAt DateTime
+  userId    Int?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+  @@index([userId])
+}
+
+model Event {
+  id            Int         @id @default(autoincrement())
+  titleEn       String      @default("")
+  titleFr       String      @default("")
+  type          EventType   @default(WORKSHOP)
+  descriptionEn String      @default("")
+  descriptionFr String      @default("")
+  agendaEn      String      @default("")
+  agendaFr      String      @default("")
+  place         String      @default("")
+  startsAt      DateTime?
+  endsAt        DateTime?
+  capacity      Int?
+  status        EventStatus @default(DRAFT)
+  imagePath     String      @default("")
+  teamsEnabled  Boolean     @default(false)
+  teamMaxSize   Int         @default(4)
+  uploadDeadline DateTime?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  registrations  Registration[]
+  checklistItems ChecklistItem[]
+  teams          Team[]
+  teamMembers    TeamMember[]
+  documents      Document[]
+  forms          Form[]
+  quizzes        Quiz[]
+
+  @@index([status, startsAt])
+}
+
+model Registration {
+  id        Int                @id @default(autoincrement())
+  eventId   Int
+  userId    Int
+  status    RegistrationStatus @default(REGISTERED)
+  queuedAt  DateTime           @default(now())
+  checkInToken String?   @unique
+  checkedInAt  DateTime?
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, userId])
+  @@index([eventId, status, queuedAt])
+}
+
+model Position {
+  id            Int      @id @default(autoincrement())
+  titleEn       String   @default("")
+  titleFr       String   @default("")
+  descriptionEn String   @default("")
+  descriptionFr String   @default("")
+  isOpen        Boolean  @default(false)
+  sortOrder     Int      @default(0)
+  photoUrl      String   @default("")
+  photoPath     String   @default("")
+  holderId      Int?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  holder       User?         @relation(fields: [holderId], references: [id], onDelete: SetNull)
+  applications Application[]
+}
+
+model Application {
+  id           Int               @id @default(autoincrement())
+  positionId   Int
+  userId       Int
+  motivation   String
+  skills       String            @default("")
+  status       ApplicationStatus @default(PENDING)
+  reviewedAt   DateTime?
+  reviewedById Int?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  position   Position @relation(fields: [positionId], references: [id], onDelete: Cascade)
+  user       User     @relation("ApplicationOwner", fields: [userId], references: [id], onDelete: Cascade)
+  reviewedBy User?    @relation("ApplicationReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@unique([positionId, userId])
+  @@index([status])
+}
+
+model PasswordResetToken {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Announcement {
+  id          Int       @id @default(autoincrement())
+  titleEn     String    @default("")
+  titleFr     String    @default("")
+  bodyEn      String    @default("")
+  bodyFr      String    @default("")
+  isPublic    Boolean   @default(true)
+  publishedAt DateTime?
+  createdById Int?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  createdBy User? @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([publishedAt])
+}
+
+model EmailLog {
+  id             Int         @id @default(autoincrement())
+  kind           EmailKind
+  mode           String
+  subject        String
+  audience       String      @default("")
+  recipientCount Int
+  status         EmailStatus
+  errorMessage   String      @default("")
+  sentById       Int?
+  createdAt      DateTime    @default(now())
+
+  sentBy User? @relation(fields: [sentById], references: [id], onDelete: SetNull)
+
+  @@index([mode, createdAt])
+}
+
+model GalleryPhoto {
+  id        Int      @id @default(autoincrement())
+  imagePath String
+  captionEn String   @default("")
+  captionFr String   @default("")
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model SiteContent {
+  key       String   @id
+  valueEn   String   @default("")
+  valueFr   String   @default("")
+  imagePath String   @default("")
+  updatedAt DateTime @updatedAt
+}
+
+model ChecklistItem {
+  id        Int    @id @default(autoincrement())
+  eventId   Int
+  labelEn   String @default("")
+  labelFr   String @default("")
+  sortOrder Int    @default(0)
+
+  event  Event            @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  checks ChecklistCheck[]
+
+  @@index([eventId])
+}
+
+model ChecklistCheck {
+  itemId    Int
+  userId    Int
+  createdAt DateTime @default(now())
+
+  item ChecklistItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  user User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([itemId, userId])
+}
+
+model Team {
+  id        Int      @id @default(autoincrement())
+  eventId   Int
+  name      String
+  code      String   @unique
+  createdAt DateTime @default(now())
+
+  event   Event        @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  members TeamMember[]
+
+  @@unique([eventId, name])
+}
+
+model TeamMember {
+  teamId   Int
+  userId   Int
+  eventId  Int
+  joinedAt DateTime @default(now())
+
+  team  Team  @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@id([teamId, userId])
+  @@unique([eventId, userId])
+}
+
+model Document {
+  id          Int      @id @default(autoincrement())
+  eventId     Int
+  userId      Int
+  storagePath String   @unique
+  fileName    String
+  mimeType    String
+  sizeBytes   Int
+  createdAt   DateTime @default(now())
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([eventId, userId])
+}
+
+model Form {
+  id            Int      @id @default(autoincrement())
+  titleEn       String   @default("")
+  titleFr       String   @default("")
+  descriptionEn String   @default("")
+  descriptionFr String   @default("")
+  fields        Json     @default("[]")
+  isOpen        Boolean  @default(false)
+  eventId       Int?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  event     Event?         @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  responses FormResponse[]
+}
+
+model FormResponse {
+  id        Int      @id @default(autoincrement())
+  formId    Int
+  userId    Int
+  answers   Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  form Form @relation(fields: [formId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([formId, userId])
+}
+
+model Quiz {
+  id                Int        @id @default(autoincrement())
+  titleEn           String     @default("")
+  titleFr           String     @default("")
+  status            QuizStatus @default(DRAFT)
+  eventId           Int?
+  currentQuestionId Int?
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+
+  event     Event?         @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  questions QuizQuestion[]
+  answers   QuizAnswer[]
+}
+
+model QuizQuestion {
+  id           Int       @id @default(autoincrement())
+  quizId       Int
+  textEn       String    @default("")
+  textFr       String    @default("")
+  options      String[]
+  correctIndex Int
+  timeLimitSec Int       @default(20)
+  sortOrder    Int       @default(0)
+  openedAt     DateTime?
+  closesAt     DateTime?
+
+  quiz    Quiz         @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  answers QuizAnswer[]
+
+  @@index([quizId])
+}
+
+model QuizAnswer {
+  id          Int      @id @default(autoincrement())
+  quizId      Int
+  questionId  Int
+  userId      Int
+  choiceIndex Int
+  isCorrect   Boolean
+  points      Int
+  answeredAt  DateTime @default(now())
+
+  quiz     Quiz         @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  question QuizQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  user     User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([questionId, userId])
+  @@index([quizId, userId])
+}
+
+model Idea {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String   @default("")
+  authorId    Int
+  isHidden    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  author User       @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  votes  IdeaVote[]
+
+  @@index([authorId, createdAt])
+}
+
+model IdeaVote {
+  ideaId    Int
+  userId    Int
+  createdAt DateTime @default(now())
+
+  idea Idea @relation(fields: [ideaId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([ideaId, userId])
+}
