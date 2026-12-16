@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Makes the page use the real width of the phone screen. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | DAUST IDEA LAB</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header: the same on every page. The logo has a blue background,
+       so the header uses the same blue and the logo blends in.
+       width and height keep the logo small even if the CSS does not load. -->
+  <header class="site-header">
+    <div class="container">
+      <a class="logo-link" href="index.html"><img src="images/logo.png" alt="DAUST IDEA LAB logo" width="120" height="60"></a>
+      <nav class="site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="join.html">Join</a></li>
+          <li><a class="active" href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- main holds the content that is only on this page. -->
+  <main class="container">
+    <h1>About DAUST IDEA LAB</h1>
+
+    <!-- Two columns: the mission on the left, a campus photo on the right.
+         Same inline-block technique as the home page intro. -->
+    <section>
+      <div class="column column-55">
+        <h2>Our mission</h2>
+        <p>DAUST IDEA LAB helps DAUST students turn ideas into projects. The club is
+          cross-disciplinary and student-led: it is not only for engineers or startup founders.</p>
+        <p>The club was formerly called the DAUST Entrepreneurship Club and is being
+          relaunched in 2026–2027.</p>
+      </div>
+      <div class="column column-40">
+        <img class="photo" src="images/campus.jpg" alt="Entrance of the DAUST campus in Dakar" width="1200" height="900">
+      </div>
+    </section>
+
+    <section>
+      <h2>Our values</h2>
+      <ul>
+        <li><strong>Express ideas:</strong> every student can share an idea and talk about it.</li>
+        <li><strong>Learn by doing:</strong> every session includes a hands-on exercise.</li>
+        <li><strong>Collaborate:</strong> students from different majors work together.</li>
+        <li><strong>Build:</strong> every session ends with a tangible output.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Club roles</h2>
+      <p>For the relaunch, we are building a new team. Interested? Start with the
+        <a href="join.html">join form</a>.</p>
+      <!-- One card per role. Only the President is known, the other roles are open. -->
+      <ul class="card-list">
+        <li class="card">
+          <h3>President</h3>
+          <img class="president-photo" src="images/president.jpg" alt="Mohamed Saly SARR, President of DAUST IDEA LAB" width="160" height="200">
+          <p>Mohamed Saly SARR (founder)</p>
+        </li>
+        <li class="card">
+          <h3>Vice-President</h3>
+          <p class="open">Open: we are recruiting</p>
+        </li>
+        <li class="card">
+          <h3>Secretary-General</h3>
+          <p class="open">Open: we are recruiting</p>
+        </li>
+        <li class="card">
+          <h3>Treasurer</h3>
+          <p class="open">Open: we are recruiting</p>
+        </li>
+        <li class="card">
+          <h3>Communications Lead</h3>
+          <p class="open">Open: we are recruiting</p>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <!-- The address is a placeholder until the club confirms it. -->
+      <p>Email: <a href="mailto:ideallab@daust.org">ideallab@daust.org</a> (to be confirmed)</p>
+    </section>
+
+    <section>
+      <h2>Register officially</h2>
+      <p>Official club registration happens on MyDAUST, the DAUST student platform.</p>
+      <!-- target="_blank" opens MyDAUST in a new tab, so our site stays open. -->
+      <p><a class="button button-secondary" href="https://mydaust.daust.org/student/affairs/clubs" target="_blank">Register on MyDAUST</a></p>
+    </section>
+
+  </main>
+
+  <!-- Footer: the same on every page. -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>DAUST IDEA LAB · Dakar American University of Science and Technology (DAUST) · 2026</p>
+    </div>
+  </footer>
+
+</body>
+</html>

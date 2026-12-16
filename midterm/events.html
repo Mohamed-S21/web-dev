@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Makes the page use the real width of the phone screen. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Events | DAUST IDEA LAB</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header: the same on every page. The logo has a blue background,
+       so the header uses the same blue and the logo blends in.
+       width and height keep the logo small even if the CSS does not load. -->
+  <header class="site-header">
+    <div class="container">
+      <a class="logo-link" href="index.html"><img src="images/logo.png" alt="DAUST IDEA LAB logo" width="120" height="60"></a>
+      <nav class="site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a class="active" href="events.html">Events</a></li>
+          <li><a href="join.html">Join</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- main holds the content that is only on this page. -->
+  <main class="container">
+    <h1>Events</h1>
+    <p>The club runs an activity every 2 to 3 weeks, usually on Wednesday afternoons.
+      Each session lasts 90 to 120 minutes, includes a hands-on exercise and ends with
+      a tangible output. The rhythm is adapted around exams and breaks, so dates are
+      announced later.</p>
+
+    <h2>Planned activities</h2>
+
+    <!-- Filter buttons. JavaScript listens to clicks on this one container
+         instead of adding a listener to every button. -->
+    <div id="filters">
+      <button class="filter-button active" type="button">All</button>
+      <button class="filter-button" type="button">Workshop</button>
+      <button class="filter-button" type="button">Pitch</button>
+      <button class="filter-button" type="button">Networking</button>
+    </div>
+
+    <!-- JavaScript fills these two elements from the events array in js/events.js. -->
+    <p id="count"></p>
+    <ul id="eventList" class="card-list"></ul>
+  </main>
+
+  <!-- Footer: the same on every page. -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>DAUST IDEA LAB · Dakar American University of Science and Technology (DAUST) · 2026</p>
+    </div>
+  </footer>
+
+  <!-- defer: the browser runs the script only after the HTML is built,
+       so querySelector can find #eventList and #count. -->
+  <script src="js/events.js" defer></script>
+
+</body>
+</html>

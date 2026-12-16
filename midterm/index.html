@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Makes the page use the real width of the phone screen. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | DAUST IDEA LAB</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header: the same on every page. The logo has a blue background,
+       so the header uses the same blue and the logo blends in.
+       width and height keep the logo small even if the CSS does not load. -->
+  <header class="site-header">
+    <div class="container">
+      <a class="logo-link" href="index.html"><img src="images/logo.png" alt="DAUST IDEA LAB logo" width="120" height="60"></a>
+      <nav class="site-nav">
+        <ul>
+          <li><a class="active" href="index.html">Home</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="join.html">Join</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- main holds the content that is only on this page. -->
+  <main class="container">
+
+    <!-- Intro in two columns: text on the left, the square logo on the right.
+         Both columns are inline-block boxes (see .column in style.css),
+         so on a phone the logo simply moves under the text. -->
+    <section class="intro">
+      <div class="column column-55">
+        <h1>DAUST IDEA LAB</h1>
+        <p class="tagline">A student-led space at DAUST to express ideas, learn by doing and turn ideas into projects.</p>
+        <p>The club is being relaunched in 2026–2027. Every major is welcome.</p>
+        <p>
+          <a class="button" href="join.html">Join the club</a>
+          <!-- Official registration happens on the DAUST student platform.
+               target="_blank" opens it in a new tab, so our site stays open. -->
+          <a class="button button-secondary" href="https://mydaust.daust.org/student/affairs/clubs" target="_blank">Register on MyDAUST</a>
+        </p>
+      </div>
+      <div class="column column-40">
+        <img src="images/logo-square.png" alt="DAUST IDEA LAB logo" width="640" height="640">
+      </div>
+    </section>
+
+    <section>
+      <h2>What is IDEA LAB?</h2>
+      <p>DAUST IDEA LAB, formerly the DAUST Entrepreneurship Club, is a cross-disciplinary,
+        student-led club at DAUST (Dakar American University of Science and Technology).</p>
+      <p>It is not only for engineers or startup founders. It is a space to express ideas,
+        learn by doing, collaborate, and turn ideas into projects.</p>
+    </section>
+
+    <section>
+      <h2>How a session works</h2>
+      <p>We meet every 2 to 3 weeks, usually on Wednesday afternoons.
+        The rhythm is adapted around exams and breaks.</p>
+      <!-- Still an ordered list, because the steps happen in this order.
+           CSS only shows each step as a card, three side by side. -->
+      <ol class="card-list">
+        <li class="card">
+          <h3>Step 1</h3>
+          <p>Come to a hands-on session of 90 to 120 minutes.</p>
+        </li>
+        <li class="card">
+          <h3>Step 2</h3>
+          <p>Work on an exercise together with other students.</p>
+        </li>
+        <li class="card">
+          <h3>Step 3</h3>
+          <p>Leave with a tangible output: something you made during the session.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- The first meetup has not happened yet, so this only announces it. -->
+    <section class="highlight">
+      <h2>Coming next semester: our first meetup</h2>
+      <p>The relaunch starts next semester with a first meetup to meet each other,
+        share ideas and form teams.</p>
+      <p><strong>Date to be announced.</strong></p>
+    </section>
+
+  </main>
+
+  <!-- Footer: the same on every page. -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>DAUST IDEA LAB · Dakar American University of Science and Technology (DAUST) · 2026</p>
+    </div>
+  </footer>
+
+</body>
+</html>

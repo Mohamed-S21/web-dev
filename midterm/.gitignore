@@ -1,0 +1,8 @@
+# My own presentation notes. Private: never pushed to GitHub.
+PRESENTATION_NOTES.md
+
+# Files that Windows and my editor create on their own.
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
